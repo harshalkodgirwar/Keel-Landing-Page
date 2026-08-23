@@ -2,6 +2,8 @@
 
 A high-fidelity, premium interactive landing page for **Keel** — an autonomous supply chain disruption control agent.
 
+🔗 **Live Deployment URL**: [https://keel-landing-page-omega.vercel.app/](https://keel-landing-page-omega.vercel.app/)
+
 Inspired by modern, state-of-the-art developer dashboards and visual storytelling mechanics, this landing page features responsive light/dark modes, an interactive operations emulator, a step-by-step disruption playbook, and a real-time 3D global AIS shipping telemetry simulation.
 
 ## 🚀 Key Features
