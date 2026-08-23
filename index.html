@@ -1,0 +1,1140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Keel: Autonomous Supply Chain Disruption Control Agent</title>
+  <meta name="description" content="Keel is an autonomous operations controller that keeps a production line running when suppliers fail — detecting disruption, challenging supplier claims against hard evidence, sourcing alternates, and escalating with a decision brief instead of an alert.">
+  <meta name="robots" content="index, follow">
+  
+  <!-- OG Tags -->
+  <meta property="og:title" content="Keel: Autonomous Supply Chain Disruption Control Agent">
+  <meta property="og:description" content="An autonomous operations controller that keeps a production line running when suppliers fail. Challenge claims, source alternates, and generate decision briefs.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://keelagent.com">
+  
+  <link rel="stylesheet" href="index.css">
+</head>
+<body>
+
+  <!-- Custom Cursor Badge Follower -->
+  <div class="custom-cursor" id="cursorBadge">
+    <div style="font-weight: 600; color: #fff; margin-bottom: 2px;">KEEL SYSTEM</div>
+    <div style="font-size: 0.6rem; color: rgba(255,255,255,0.7);" id="cursorText">MONITORING ACTIVE</div>
+  </div>
+
+  <!-- Navigation Header -->
+  <header class="nav-header" id="navHeader">
+    <div class="container nav-container">
+      <a href="#" class="nav-brand" id="navBrand">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+        </svg>
+        <span>Keel</span>
+      </a>
+      
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#simulator" class="nav-link" id="navLinkSimulator">Simulator</a>
+        <a href="#story" class="nav-link" id="navLinkStory">The Thesis</a>
+        <a href="#network" class="nav-link" id="navLinkNetwork">Network Layer</a>
+        <a href="#faq" class="nav-link" id="navLinkFaq">FAQ</a>
+      </nav>
+      
+      <div class="nav-actions">
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle Theme">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+        <a href="#simulator" class="btn btn-secondary" id="navDemoBtn" style="padding: 0.5rem 1rem; font-size: 0.8rem;">Launch Sandbox</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero" aria-label="Introduction">
+    <!-- Background video layer -->
+    <div class="hero-media">
+      <video class="hero-video" autoplay loop muted playsinline>
+        <source src="hero-video.mp4" type="video/mp4">
+      </video>
+      <div class="hero-overlay"></div>
+    </div>
+    
+    <div class="container" style="display: flex; flex-direction: column; align-items: center; position: relative; z-index: 5;">
+      <div class="hero-assign" id="heroAssign">
+        <span class="hero-assign-status"></span>
+        <span>Assign route to Keel Agent:</span>
+        <span class="hero-assign-tag" id="assignTag">SHANGHAI → ROTTERDAM</span>
+      </div>
+      
+      <h1 id="heroTitle">
+        The autonomous real-time
+        <span class="accent-text">supply chain disruption control agent.</span>
+      </h1>
+      
+      <p class="hero-subtitle" id="heroSubtitle">
+        An autonomous operations controller that keeps a production line running when suppliers fail — detecting disruption, challenging supplier claims against hard evidence, sourcing alternates, and escalating with a decision brief instead of an alert.
+      </p>
+      
+      <div class="hero-ctas">
+        <a href="#simulator" class="btn btn-primary" id="heroPrimaryBtn">
+          <span>Launch Simulator</span>
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5">
+            <path d="M5 12h14M12 5l7 7-7 7"/>
+          </svg>
+        </a>
+        <a href="#story" class="btn btn-secondary" id="heroSecondaryBtn">Watch the Simulation</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Thesis Section -->
+  <section class="thesis" aria-label="Our Philosophy" style="padding: 6rem 0; background: var(--bg-secondary); border-top: 1px solid var(--border-color); border-bottom: 1px solid var(--border-color);">
+    <div class="container">
+      <div style="max-width: 800px; margin-bottom: 3rem;">
+        <span class="eyebrow">The Thesis, In One Fact</span>
+        <h2 style="font-size: clamp(2rem, 4vw, 3rem); line-height: 1.2; margin-bottom: 1.5rem; font-family: var(--font-serif); font-weight: 400; font-style: italic;">
+          Two companies. The same fire.<br>
+          The same signal. <span class="accent-text" style="display:inline; font-weight:700; font-style:normal; background:linear-gradient(135deg, #ffd100 0%, #ff9f00 100%); -webkit-background-clip:text; -webkit-text-fill-color:transparent; filter:drop-shadow(0 1px 2px rgba(0,0,0,0.1));">A $2.34 billion difference.</span>
+        </h2>
+      </div>
+      
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; margin-bottom: 3rem;">
+        <!-- Ericsson Card -->
+        <div style="padding: 2rem; border-radius: 16px; background: rgba(239, 68, 68, 0.04); border: 1px solid rgba(239, 68, 68, 0.15);">
+          <h4 style="font-family: var(--font-mono); color: #ef4444; margin-bottom: 1rem; font-size: 0.85rem; letter-spacing: 0.05em; text-transform: uppercase;">Ericsson</h4>
+          <p style="font-size: 0.95rem; margin-bottom: 1.5rem; color: var(--text-primary); line-height: 1.6;"><strong>Accepted the estimate.</strong> Philips said the Albuquerque plant would recover in about a week. Ericsson filed it, waited, and escalated three weeks later. Recovery actually took months.</p>
+          <div style="font-size: 0.95rem; font-weight: 700; color: #ef4444; line-height: 1.4;">Lost $2.34bn in its mobile phone division and exited handset manufacturing.</div>
+        </div>
+
+        <!-- Nokia Card -->
+        <div style="padding: 2rem; border-radius: 16px; background: rgba(16, 185, 129, 0.04); border: 1px solid rgba(16, 185, 129, 0.15);">
+          <h4 style="font-family: var(--font-mono); color: #10b981; margin-bottom: 1rem; font-size: 0.85rem; letter-spacing: 0.05em; text-transform: uppercase;">Nokia</h4>
+          <p style="font-size: 0.95rem; margin-bottom: 1.5rem; color: var(--text-primary); line-height: 1.6;"><strong>Refused the estimate.</strong> Challenged the recovery figure, demanded specifics, escalated within days, put engineers on site and locked alternate capacity before the market knew.</p>
+          <div style="font-size: 0.95rem; font-weight: 700; color: #10b981; line-height: 1.4;">Shipped through the quarter and took market share.</div>
+        </div>
+      </div>
+
+      <div style="padding: 2rem; border-radius: 16px; background: var(--bg-primary); border: 1px solid var(--border-color); box-shadow: var(--shadow-sm);">
+        <p style="font-size: 1.05rem; line-height: 1.6; color: var(--text-primary); margin: 0;">
+          <strong>The difference was not information. Both had the same signal on the same day.</strong> The difference was whether anybody challenged a supplier's estimate against evidence, quantified the exposure, and escalated with a decision rather than an alert.
+        </p>
+        <p style="font-size: 0.95rem; color: var(--text-secondary); margin-top: 1.2rem; font-family: var(--font-mono); font-weight: 600;">
+          KEEL is the Nokia response, in software — applied to every part number, every day.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Research & Findings Section -->
+  <section class="research-findings-sec" id="research" aria-label="Research and Findings" style="padding: 6rem 0; border-bottom: 1px solid var(--border-color); background: var(--bg-primary);">
+    <div class="container">
+      <div style="max-width: 800px; margin-bottom: 4rem;">
+        <span class="eyebrow">Part One · Research Context</span>
+        <h2 style="font-size: clamp(2rem, 4vw, 3rem); line-height: 1.2; margin-bottom: 1.5rem; font-family: var(--font-serif); font-weight: 400; font-style: italic;">
+          What the research <span class="accent-text" style="display:inline; font-weight:700; font-style:normal; background:linear-gradient(135deg, #ffd100 0%, #ff9f00 100%); -webkit-background-clip:text; -webkit-text-fill-color:transparent; filter:drop-shadow(0 1px 2px rgba(0,0,0,0.1));">actually says.</span>
+        </h2>
+        <p style="font-size: 1.05rem; line-height: 1.6; color: var(--text-secondary);">
+          We did not start from the brief. We started from the failure literature and the 2025–26 disruption record, and let the findings choose the problem worth solving.
+        </p>
+      </div>
+
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem;">
+        <!-- Finding 1 -->
+        <div style="padding: 2rem; border-radius: 16px; border: 1px solid var(--border-color); background: var(--bg-secondary);">
+          <span style="font-family: var(--font-mono); font-size: 0.7rem; color: var(--text-secondary); text-transform: uppercase;">Finding 1 · Where the time goes</span>
+          <h4 style="font-size: 1.1rem; margin: 1rem 0; font-weight: 700;">Detection is solved. The 40 hours after are not.</h4>
+          <div style="display: flex; gap: 1rem; margin-bottom: 1rem;">
+            <div>
+              <div style="font-size: 1.8rem; font-weight: 800; color: var(--accent);">8.7h</div>
+              <div style="font-size: 0.65rem; font-family: var(--font-mono); color: var(--text-secondary);">Time to detect</div>
+            </div>
+            <div style="border-left: 1px solid var(--border-color); padding-left: 1rem;">
+              <div style="font-size: 1.8rem; font-weight: 800; color: #ef4444;">40.9h</div>
+              <div style="font-size: 0.65rem; font-family: var(--font-mono); color: var(--text-secondary);">Time to understand</div>
+            </div>
+          </div>
+          <p style="font-size: 0.85rem; color: var(--text-secondary); line-height: 1.5; margin: 0;">
+            The bottleneck is interpretation, not sensing. A buyer covering 200–400 part numbers cannot spend forty hours on one vague email.
+          </p>
+        </div>
+
+        <!-- Finding 2 -->
+        <div style="padding: 2rem; border-radius: 16px; border: 1px solid var(--border-color); background: var(--bg-secondary);">
+          <span style="font-family: var(--font-mono); font-size: 0.7rem; color: var(--text-secondary); text-transform: uppercase;">Finding 2 · Alert Fatigue</span>
+          <h4 style="font-size: 1.1rem; margin: 1rem 0; font-weight: 700;">Control towers failed at their actual job.</h4>
+          <div style="margin-bottom: 1rem;">
+            <div style="font-size: 1.8rem; font-weight: 800; color: #ef4444;">22%</div>
+            <div style="font-size: 0.65rem; font-family: var(--font-mono); color: var(--text-secondary);">Shippers call control towers effective</div>
+          </div>
+          <p style="font-size: 0.85rem; color: var(--text-secondary); line-height: 1.5; margin: 0;">
+            Visibility was built ahead of response capacity. Problems arrive faster than the organization can absorb them. It is a throughput problem, not a data problem.
+          </p>
+        </div>
+
+        <!-- Finding 3 -->
+        <div style="padding: 2rem; border-radius: 16px; border: 1px solid var(--border-color); background: var(--bg-secondary);">
+          <span style="font-family: var(--font-mono); font-size: 0.7rem; color: var(--text-secondary); text-transform: uppercase;">Finding 3 · Adversarial Inputs</span>
+          <h4 style="font-size: 1.1rem; margin: 1rem 0; font-weight: 700;">Three inputs a planner must treat as adversarial.</h4>
+          <div style="margin-bottom: 1rem;">
+            <div style="font-size: 1.8rem; font-weight: 800; color: #ef4444;">65%</div>
+            <div style="font-size: 0.65rem; font-family: var(--font-mono); color: var(--text-secondary);">Inaccuracy in ERP inventory records</div>
+          </div>
+          <p style="font-size: 0.85rem; color: var(--text-secondary); line-height: 1.5; margin: 0;">
+            Nothing checks ERP records, vague supplier emails, or invalid shipping labels. Verification exists only in the heads of experienced buyers.
+          </p>
+        </div>
+
+        <!-- Finding 4 -->
+        <div style="padding: 2rem; border-radius: 16px; border: 1px solid var(--border-color); background: var(--bg-secondary);">
+          <span style="font-family: var(--font-mono); font-size: 0.7rem; color: var(--text-secondary); text-transform: uppercase;">Finding 4 · Mid-Market Gap</span>
+          <h4 style="font-size: 1.1rem; margin: 1rem 0; font-weight: 700;">The mid-market runs on a workbook.</h4>
+          <div style="margin-bottom: 1rem;">
+            <div style="font-size: 1.8rem; font-weight: 800; color: var(--accent);">.XLSX</div>
+            <div style="font-size: 0.65rem; font-family: var(--font-mono); color: var(--text-secondary);">Is the actual system of record</div>
+          </div>
+          <p style="font-size: 0.85rem; color: var(--text-secondary); line-height: 1.5; margin: 0;">
+            No risk function, no planning suite, no integration budget. If the buyer's system is a spreadsheet, Keel reads/writes `.xlsx` as a first-class data source.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Simulator Section -->
+  <section class="simulator-sec" id="simulator" aria-label="Interactive Simulator">
+    <div class="container simulator-grid">
+      <div class="simulator-content">
+        <span class="eyebrow">Live Demonstration</span>
+        <h2 class="simulator-title" id="simulatorTitle">Watch Keel mitigate in real time</h2>
+        <p class="simulator-desc">Click through the steps of an active supply chain disruption event. See how the agent perceives data discrepancy, ranks risks, challenges supplier claims, and executes costed allocations.</p>
+        
+        <div class="simulator-tabs" role="tablist" aria-label="Simulator Steps">
+          <button class="sim-tab-btn active" role="tab" aria-selected="true" aria-controls="simPanel1" id="tab1">
+            <span class="sim-tab-num">01</span>
+            <div class="sim-tab-text">
+              <h4>Perceive</h4>
+              <p>Re-reads inventory sheets, open POs, and mails. Reconciles data.</p>
+            </div>
+          </button>
+          
+          <button class="sim-tab-btn" role="tab" aria-selected="false" aria-controls="simPanel2" id="tab2">
+            <span class="sim-tab-num">02</span>
+            <div class="sim-tab-text">
+              <h4>Rank the Risk</h4>
+              <p>Identify components threatening line stoppage by severity.</p>
+            </div>
+          </button>
+          
+          <button class="sim-tab-btn" role="tab" aria-selected="false" aria-controls="simPanel3" id="tab3">
+            <span class="sim-tab-num">03</span>
+            <div class="sim-tab-text">
+              <h4>Decide & Challenge</h4>
+              <p>Verify claims against carrier tracking, flag contradictions.</p>
+            </div>
+          </button>
+          
+          <button class="sim-tab-btn" role="tab" aria-selected="false" aria-controls="simPanel4" id="tab4">
+            <span class="sim-tab-num">04</span>
+            <div class="sim-tab-text">
+              <h4>Act & Allocate</h4>
+              <p>Compare costed alternative options and split quantities.</p>
+            </div>
+          </button>
+          
+          <button class="sim-tab-btn" role="tab" aria-selected="false" aria-controls="simPanel5" id="tab5">
+            <span class="sim-tab-num">05</span>
+            <div class="sim-tab-text">
+              <h4>Escalate & Record</h4>
+              <p>Generate decision briefs for managers and commit trails.</p>
+            </div>
+          </button>
+        </div>
+      </div>
+
+      <!-- OS Windows Emulator -->
+      <div class="osd-window" id="osdWindow">
+        <div class="osd-chrome">
+          <span class="osd-dot osd-dot-red"></span>
+          <span class="osd-dot osd-dot-yellow"></span>
+          <span class="osd-dot osd-dot-green"></span>
+          <div class="osd-address" id="osdAddress">agent.keel.sh/simulate</div>
+        </div>
+        <div class="osd-stage">
+          
+          <!-- Scene 1: Perceive -->
+          <div class="osd-scene active" id="simPanel1" role="tabpanel" aria-labelledby="tab1">
+            <p class="osd-title-sm">01 · Perception Engine (Stock Reconciliation)</p>
+            <div class="osd-composer typing" id="composerWidget" style="background: var(--bg-secondary); border: 1px solid var(--border-color); padding: 1.5rem; border-radius: 12px; font-family: var(--font-mono); font-size: 0.8rem; line-height: 1.6;">
+              <p style="color: var(--accent); margin-bottom: 0.5rem;">[Ingesting Workbook...]</p>
+              <p style="color: var(--text-primary);">• ERP stock register: 800 units</p>
+              <p style="color: var(--text-primary);">• Warehouse stock count: 390 units</p>
+              <p style="color: var(--text-primary);">• Reconciled consumption projection: 304 units</p>
+              <p style="color: #ef4444; font-weight: 700; margin-top: 0.5rem;">WARNING: ERP inventory figure is overstated.</p>
+            </div>
+            <p style="margin-top: 1.5rem; font-size: 0.85rem; color: var(--text-secondary);">
+              Keel reconciles system records against physical realities, planning on the most pessimistic figure to prevent late line-down alerts.
+            </p>
+          </div>
+
+          <!-- Scene 2: Rank the Risk -->
+          <div class="osd-scene" id="simPanel2" role="tabpanel" aria-labelledby="tab2">
+            <p class="osd-title-sm">02 · Risk Register & Prioritization</p>
+            <ul class="osd-scan-list">
+              <li class="osd-scan-item" style="border-left: 4px solid #ef4444;">
+                <div class="osd-scan-left">
+                  <span class="osd-scan-label" style="font-weight:700;">BATTERY CELL LFP-88</span>
+                  <span class="osd-scan-val">Stockout: 2.7 Days · Impact: LINE STOP</span>
+                </div>
+                <div class="osd-status-indicator">
+                  <span style="font-family:var(--font-mono); font-size:0.75rem; color:#ef4444; font-weight:700;">🚨 CRITICAL RISK</span>
+                </div>
+              </li>
+              <li class="osd-scan-item" style="border-left: 4px solid #10b981;">
+                <div class="osd-scan-left">
+                  <span class="osd-scan-label">COPPER CATHODE FOIL</span>
+                  <span class="osd-scan-val">Stockout: 9.4 Days · Impact: None</span>
+                </div>
+                <div class="osd-status-indicator">
+                  <span style="font-family:var(--font-mono); font-size:0.75rem; color:#10b981; font-weight:600;">✔ SECURE</span>
+                </div>
+              </li>
+              <li class="osd-scan-item" style="border-left: 4px solid #10b981;">
+                <div class="osd-scan-left">
+                  <span class="osd-scan-label">SILICON WAFER H-1</span>
+                  <span class="osd-scan-val">Stockout: 14.2 Days · Impact: None</span>
+                </div>
+                <div class="osd-status-indicator">
+                  <span style="font-family:var(--font-mono); font-size:0.75rem; color:#10b981; font-weight:600;">✔ SECURE</span>
+                </div>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Scene 3: Decide & Challenge -->
+          <div class="osd-scene" id="simPanel3" role="tabpanel" aria-labelledby="tab3">
+            <p class="osd-title-sm">03 · Claim Verifier (Adversarial Checking)</p>
+            <div class="osd-disrupt-card" style="border-color: #ef4444;">
+              <div class="osd-disrupt-header" style="color: #ef4444;">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0zM12 9v4M12 17h.01"/>
+                </svg>
+                <span>SUPPLIER CLAIM CONTRADICTS TRACKING RECORD</span>
+              </div>
+              <div class="osd-disrupt-grid">
+                <div class="disrupt-item">
+                  <div class="disrupt-loc">SUPPLIER CLAIM</div>
+                  <div class="disrupt-title" style="font-size:0.85rem; font-style:italic;">"The shipment has been dispatched and is on its way."</div>
+                </div>
+                <div class="disrupt-item">
+                  <div class="disrupt-loc" style="color:#ef4444;">CARRIER AUDIT</div>
+                  <div class="disrupt-title" style="font-size:0.85rem; color:#ef4444; font-weight:600;">Label generated, but no pickup has occurred.</div>
+                </div>
+              </div>
+              <div style="margin-top: 1rem; padding: 0.75rem; background: rgba(239, 68, 68, 0.05); border-radius: 8px; font-size: 0.8rem; color: #b91c1c; font-family: var(--font-mono);">
+                ACTION: Refused supplier claim. Reliability score penalized. Sourcing alternate supply...
+              </div>
+            </div>
+          </div>
+
+          <!-- Scene 4: Act & Allocate -->
+          <div class="osd-scene" id="simPanel4" role="tabpanel" aria-labelledby="tab4">
+            <p class="osd-title-sm">04 · Recovery Allocator & Cost of Delay</p>
+            <div class="osd-mitigate-tree">
+              <div class="mitigate-option selected" id="mitOptionA">
+                <div class="mitigate-info">
+                  <h5>Option A: Split Allocation (Recommended)</h5>
+                  <p>Route 3,000 units via Air Cargo + 12,000 units via standard Ocean route.</p>
+                </div>
+                <div class="mitigate-stats">
+                  <div class="mitigate-stat">
+                    <span class="mitigate-stat-label">Cost</span>
+                    <span class="mitigate-stat-val up">+$12,400</span>
+                  </div>
+                  <div class="mitigate-stat">
+                    <span class="mitigate-stat-label">Coverage</span>
+                    <span class="mitigate-stat-val ok">0 Days Stop</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="mitigate-option" id="mitOptionB">
+                <div class="mitigate-info">
+                  <h5>Option B: Full Expedited Air Cargo</h5>
+                  <p>Route 15,000 units via priority air corridor (heavy freight surcharges apply).</p>
+                </div>
+                <div class="mitigate-stats">
+                  <div class="mitigate-stat">
+                    <span class="mitigate-stat-label">Cost</span>
+                    <span class="mitigate-stat-val error" style="color:#ef4444;">+$48,000</span>
+                  </div>
+                  <div class="mitigate-stat">
+                    <span class="mitigate-stat-label">Coverage</span>
+                    <span class="mitigate-stat-val ok">0 Days Stop</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Scene 5: Escalate & Record -->
+          <div class="osd-scene" id="simPanel5" role="tabpanel" aria-labelledby="tab5">
+            <p class="osd-title-sm">05 · Escalation Brief & Append-Only Audit Trail</p>
+            <div class="osd-audit-log" id="auditLogBox">
+              <div class="audit-entry" style="border-bottom:1px solid var(--border-color); padding-bottom: 0.5rem; margin-bottom: 0.5rem;">
+                <span class="audit-ts" style="color:#ef4444; font-weight:700;">[ESCALATION]</span>
+                <span class="audit-msg" style="color:var(--text-primary);">Cost exceeds authority threshold ($10k limit). Generating Decision Brief for Human approval.</span>
+              </div>
+              <div class="audit-entry">
+                <span class="audit-ts">15:42:01</span>
+                <span class="audit-msg">Event [Detection] - Discrepancy logged for LFP-88.</span>
+              </div>
+              <div class="audit-entry">
+                <span class="audit-ts">15:42:03</span>
+                <span class="audit-msg">Event [Reasoning] - Selected split alternative under cost of delay analysis.</span>
+              </div>
+              <div class="audit-entry">
+                <span class="audit-ts">15:42:05</span>
+                <span class="audit-msg">Event [Action] - Drafted email to Shenzhen Supplier and booked Air space.</span>
+              </div>
+                <span class="audit-msg">API Call dispatched to Maersk Shipping line (Vessel re-route instructions) <span class="success">✔ SUCCESS</span></span>
+              </div>
+              <div class="audit-entry">
+                <span class="audit-ts">15:42:07</span>
+                <span class="audit-msg">Allocating 5,000 units from SG-Buffer-04. Dispatching warehouse picking orders.</span>
+              </div>
+              <div class="audit-entry">
+                <span class="audit-ts">15:42:10</span>
+                <span class="audit-msg">Resilience rating locked at <span class="success">98.4%</span></span>
+              </div>
+            </div>
+            
+            <div class="osd-status-bar">
+              <span style="color: var(--text-secondary);">Hash: 7b1c...19a8</span>
+              <span class="osd-stamp">MITIGATED</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- User Journey & Roles Section -->
+  <section class="user-journey-sec" id="user-journey" aria-label="User Journey and Roles" style="padding: 6rem 0; border-top: 1px solid var(--border-color); background: var(--bg-primary);">
+    <div class="container">
+      <div style="max-width: 800px; margin-bottom: 4rem;">
+        <span class="eyebrow">Part Three · Operations</span>
+        <h2 style="font-size: clamp(2rem, 4vw, 3rem); line-height: 1.2; margin-bottom: 1.5rem; font-family: var(--font-serif); font-weight: 400; font-style: italic;">
+          Who uses Keel,<br>
+          <span class="accent-text" style="display:inline; font-weight:700; font-style:normal; background:linear-gradient(135deg, #ffd100 0%, #ff9f00 100%); -webkit-background-clip:text; -webkit-text-fill-color:transparent; filter:drop-shadow(0 1px 2px rgba(0,0,0,0.1));">and how it runs the buyer's morning.</span>
+        </h2>
+        <p style="font-size: 1.05rem; line-height: 1.6; color: var(--text-secondary);">
+          Keel takes a half-day of manual triage (reading vague emails, matching ERP cover, getting quotes) and completes it in minutes, showing its working at every step.
+        </p>
+      </div>
+
+      <!-- Roles Section -->
+      <h3 style="font-family: var(--font-mono); font-size: 0.85rem; letter-spacing: 0.1em; color: var(--accent); margin-bottom: 2rem; text-transform: uppercase;">1. System Roles & Access</h3>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.5rem; margin-bottom: 5rem;">
+        <!-- Planner -->
+        <div style="padding: 1.5rem; border-radius: 12px; border: 1px solid var(--border-color); background: var(--bg-secondary);">
+          <div style="font-size: 1.5rem; margin-bottom: 0.5rem;">👤</div>
+          <h4 style="font-size: 0.95rem; font-weight: 700; margin-bottom: 0.5rem;">Buyer / Planner</h4>
+          <p style="font-size: 0.8rem; color: var(--text-secondary); line-height: 1.4; margin-bottom: 1rem;">To know which parts threaten production and have the recovery already worked out.</p>
+          <div style="font-family: var(--font-mono); font-size: 0.65rem; color: var(--accent);">Agent Console, Mail, ERP</div>
+        </div>
+
+        <!-- Approver -->
+        <div style="padding: 1.5rem; border-radius: 12px; border: 1px solid var(--border-color); background: var(--bg-secondary);">
+          <div style="font-size: 1.5rem; margin-bottom: 0.5rem;">🧾</div>
+          <h4 style="font-size: 0.95rem; font-weight: 700; margin-bottom: 0.5rem;">The Approver</h4>
+          <p style="font-size: 0.8rem; color: var(--text-secondary); line-height: 1.4; margin-bottom: 1rem;">To decide in 60s, with costs, consequences, and alternatives in front of them.</p>
+          <div style="font-family: var(--font-mono); font-size: 0.65rem; color: var(--accent);">Approval Inbox</div>
+        </div>
+
+        <!-- Supplier -->
+        <div style="padding: 1.5rem; border-radius: 12px; border: 1px solid var(--border-color); background: var(--bg-secondary);">
+          <div style="font-size: 1.5rem; margin-bottom: 0.5rem;">🚚</div>
+          <h4 style="font-size: 0.95rem; font-weight: 700; margin-bottom: 0.5rem;">The Supplier</h4>
+          <p style="font-size: 0.8rem; color: var(--text-secondary); line-height: 1.4; margin-bottom: 1rem;">To answer the buyer's query in their own words without downloading anything.</p>
+          <div style="font-family: var(--font-mono); font-size: 0.65rem; color: var(--accent);">Supplier Portal Link</div>
+        </div>
+
+        <!-- Auditor -->
+        <div style="padding: 1.5rem; border-radius: 12px; border: 1px solid var(--border-color); background: var(--bg-secondary);">
+          <div style="font-size: 1.5rem; margin-bottom: 0.5rem;">🔍</div>
+          <h4 style="font-size: 0.95rem; font-weight: 700; margin-bottom: 0.5rem;">Auditor / Exec</h4>
+          <p style="font-size: 0.8rem; color: var(--text-secondary); line-height: 1.4; margin-bottom: 1rem;">To ask "why did we spend ₹1.5L?" and get a clear, verifiable savings counterfactual.</p>
+          <div style="font-family: var(--font-mono); font-size: 0.65rem; color: var(--accent);">Audit Score, Prevented Screen</div>
+        </div>
+
+        <!-- Ops -->
+        <div style="padding: 1.5rem; border-radius: 12px; border: 1px solid var(--border-color); background: var(--bg-secondary);">
+          <div style="font-size: 1.5rem; margin-bottom: 0.5rem;">🛠</div>
+          <h4 style="font-size: 0.95rem; font-weight: 700; margin-bottom: 0.5rem;">Ops Engineer</h4>
+          <p style="font-size: 0.8rem; color: var(--text-secondary); line-height: 1.4; margin-bottom: 1rem;">To point it at own data workbooks and see whether the reasoning survives reality.</p>
+          <div style="font-family: var(--font-mono); font-size: 0.65rem; color: var(--accent);">Workbook Connect, Lab</div>
+        </div>
+      </div>
+
+      <!-- The Primary Timeline -->
+      <h3 style="font-family: var(--font-mono); font-size: 0.85rem; letter-spacing: 0.1em; color: var(--accent); margin-bottom: 2.5rem; text-transform: uppercase;">2. The Primary Journey Timeline</h3>
+      
+      <div style="display: flex; flex-direction: column; gap: 2rem; border-left: 2px solid var(--border-color); padding-left: 2rem; position: relative;">
+        <!-- Step 1 -->
+        <div style="position: relative;">
+          <span style="position: absolute; left: calc(-2rem - 9px); top: 2px; width: 16px; height: 16px; border-radius: 50%; background: var(--accent); border: 3px solid var(--bg-primary);"></span>
+          <h4 style="font-size: 1.05rem; font-weight: 700; margin-bottom: 0.25rem;">01 · Pick Disruption Scenario</h4>
+          <p style="font-size: 0.85rem; color: var(--text-secondary); margin: 0; line-height: 1.5;">Choose the plant's opening position, pick a seed to randomise parameters, and hit Start.</p>
+        </div>
+
+        <!-- Step 2 -->
+        <div style="position: relative;">
+          <span style="position: absolute; left: calc(-2rem - 9px); top: 2px; width: 16px; height: 16px; border-radius: 50%; background: var(--accent); border: 3px solid var(--bg-primary);"></span>
+          <h4 style="font-size: 1.05rem; font-weight: 700; margin-bottom: 0.25rem;">02 · Watch the Agent Work (Agent Console)</h4>
+          <p style="font-size: 0.85rem; color: var(--text-secondary); margin: 0; line-height: 1.5;">Watch Keel reconcile stock ("ERP says 800, warehouse says 390"), refuse speculative vague replies, challenge tracking records, and reject uncertified suppliers.</p>
+        </div>
+
+        <!-- Step 3 -->
+        <div style="position: relative;">
+          <span style="position: absolute; left: calc(-2rem - 9px); top: 2px; width: 16px; height: 16px; border-radius: 50%; background: var(--accent); border: 3px solid var(--bg-primary);"></span>
+          <h4 style="font-size: 1.05rem; font-weight: 700; margin-bottom: 0.25rem;">03 · Human-in-the-Loop Approvals</h4>
+          <p style="font-size: 0.85rem; color: var(--text-secondary); margin: 0; line-height: 1.5;">When cost exceeds ₹1,50,000, Keel blocks automatically and asks for signature. A rejection reopens the risk register, forcing it to find a cheaper alternative.</p>
+        </div>
+
+        <!-- Step 4 -->
+        <div style="position: relative;">
+          <span style="position: absolute; left: calc(-2rem - 9px); top: 2px; width: 16px; height: 16px; border-radius: 50%; background: var(--accent); border: 3px solid var(--bg-primary);"></span>
+          <h4 style="font-size: 1.05rem; font-weight: 700; margin-bottom: 0.25rem;">04 · ERP PO Generation & Sync</h4>
+          <p style="font-size: 0.85rem; color: var(--text-secondary); margin: 0; line-height: 1.5;">Keel writes POs, flags untrusted items, updates stock limits, and exports the resolved network mapping to `.xlsx` files.</p>
+        </div>
+
+        <!-- Step 5 -->
+        <div style="position: relative;">
+          <span style="position: absolute; left: calc(-2rem - 9px); top: 2px; width: 16px; height: 16px; border-radius: 50%; background: var(--accent); border: 3px solid var(--bg-primary);"></span>
+          <h4 style="font-size: 1.05rem; font-weight: 700; margin-bottom: 0.25rem;">05 · Recompute Counterfactual Savings</h4>
+          <p style="font-size: 0.85rem; color: var(--text-secondary); margin: 0; line-height: 1.5;">Compares what a buyer working from standard ERP data would have spent on panic freight vs. what the agent spent by acting early.</p>
+        </div>
+
+        <!-- Step 6 -->
+        <div style="position: relative;">
+          <span style="position: absolute; left: calc(-2rem - 9px); top: 2px; width: 16px; height: 16px; border-radius: 50%; background: var(--accent); border: 3px solid var(--bg-primary);"></span>
+          <h4 style="font-size: 1.05rem; font-weight: 700; margin-bottom: 0.25rem;">06 · Audit Trail Logging</h4>
+          <p style="font-size: 0.85rem; color: var(--text-secondary); margin: 0; line-height: 1.5;">Every single detection, tool call, logic decision, and reasoning contradiction is logged into an immutable append-only JSON file.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Eight Core Modules Section -->
+  <section class="modules-sec" id="modules" aria-label="Core Modules" style="padding: 6rem 0; border-top: 1px solid var(--border-color); border-bottom: 1px solid var(--border-color); background: var(--bg-secondary);">
+    <div class="container">
+      <div style="max-width: 800px; margin-bottom: 4rem;">
+        <span class="eyebrow">Part Two · Core Engine</span>
+        <h2 style="font-size: clamp(2rem, 4vw, 3rem); line-height: 1.2; margin-bottom: 1.5rem; font-family: var(--font-serif); font-weight: 400; font-style: italic;">
+          Eight Core Modules.<br>
+          <span class="accent-text" style="display:inline; font-weight:700; font-style:normal; background:linear-gradient(135deg, #ffd100 0%, #ff9f00 100%); -webkit-background-clip:text; -webkit-text-fill-color:transparent; filter:drop-shadow(0 1px 2px rgba(0,0,0,0.1));">Built because of a documented failure mode.</span>
+        </h2>
+        <p style="font-size: 1.05rem; line-height: 1.6; color: var(--text-secondary);">
+          Every module exists to solve a specific way traditional planning loops break down.
+        </p>
+      </div>
+
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem;">
+        <!-- Module 1 -->
+        <div style="padding: 2rem; border-radius: 16px; border: 1px solid var(--border-color); background: var(--bg-primary); box-shadow: var(--shadow-sm);">
+          <div style="font-family: var(--font-mono); font-size: 0.7rem; color: var(--accent); font-weight: 700; margin-bottom: 0.5rem; text-transform: uppercase;">01 · Stock Reconciliation</div>
+          <h4 style="font-size: 1.1rem; margin-bottom: 1rem; font-weight: 700;">ERP vs Physical Reality</h4>
+          <p style="font-size: 0.85rem; color: var(--text-secondary); line-height: 1.5; margin: 0; margin-bottom: 1rem;">
+            Takes the ERP figure, the warehouse count, and consumption projections to plan on the most pessimistic figure.
+          </p>
+          <div style="font-size: 0.75rem; font-style: italic; color: #ef4444; font-family: var(--font-mono);">
+            Without it: Replenishment fires days late; lines stop.
+          </div>
+        </div>
+
+        <!-- Module 2 -->
+        <div style="padding: 2rem; border-radius: 16px; border: 1px solid var(--border-color); background: var(--bg-primary); box-shadow: var(--shadow-sm);">
+          <div style="font-family: var(--font-mono); font-size: 0.7rem; color: var(--accent); font-weight: 700; margin-bottom: 0.5rem; text-transform: uppercase;">02 · Commitment Parser</div>
+          <h4 style="font-size: 1.1rem; margin-bottom: 1rem; font-weight: 700;">No Hedging Tolerated</h4>
+          <p style="font-size: 0.85rem; color: var(--text-secondary); line-height: 1.5; margin: 0; margin-bottom: 1rem;">
+            A supplier's reply counts only if it contains a specific date, quantity, and zero speculative hedging language.
+          </p>
+          <div style="font-size: 0.75rem; font-style: italic; color: #ef4444; font-family: var(--font-mono);">
+            Without it: Speculative responses are logged as "acknowledged."
+          </div>
+        </div>
+
+        <!-- Module 3 -->
+        <div style="padding: 2rem; border-radius: 16px; border: 1px solid var(--border-color); background: var(--bg-primary); box-shadow: var(--shadow-sm);">
+          <div style="font-family: var(--font-mono); font-size: 0.7rem; color: var(--accent); font-weight: 700; margin-bottom: 0.5rem; text-transform: uppercase;">03 · Claim Verifier</div>
+          <h4 style="font-size: 1.1rem; margin-bottom: 1rem; font-weight: 700;">Adversarial Cross-Checking</h4>
+          <p style="font-size: 0.85rem; color: var(--text-secondary); line-height: 1.5; margin: 0; margin-bottom: 1rem;">
+            Verifies any supplier dispatch claim against carrier records. Keeps alternate sourcing active on contradiction.
+          </p>
+          <div style="font-size: 0.75rem; font-style: italic; color: #ef4444; font-family: var(--font-mono);">
+            Without it: False label generation halts backups.
+          </div>
+        </div>
+
+        <!-- Module 4 -->
+        <div style="padding: 2rem; border-radius: 16px; border: 1px solid var(--border-color); background: var(--bg-primary); box-shadow: var(--shadow-sm);">
+          <div style="font-family: var(--font-mono); font-size: 0.7rem; color: var(--accent); font-weight: 700; margin-bottom: 0.5rem; text-transform: uppercase;">04 · Risk Register</div>
+          <h4 style="font-size: 1.1rem; margin-bottom: 1rem; font-weight: 700;">State Memory & Assumption Expiry</h4>
+          <p style="font-size: 0.85rem; color: var(--text-secondary); line-height: 1.5; margin: 0; margin-bottom: 1rem;">
+            Keeps a live working memory of all active risks. Every risk carries its assumptions, each with a strict expiry.
+          </p>
+          <div style="font-size: 0.75rem; font-style: italic; color: #ef4444; font-family: var(--font-mono);">
+            Without it: Stale mitigation plans expire unnoticed.
+          </div>
+        </div>
+
+        <!-- Module 5 -->
+        <div style="padding: 2rem; border-radius: 16px; border: 1px solid var(--border-color); background: var(--bg-primary); box-shadow: var(--shadow-sm);">
+          <div style="font-family: var(--font-mono); font-size: 0.7rem; color: var(--accent); font-weight: 700; margin-bottom: 0.5rem; text-transform: uppercase;">05 · Recovery Allocator</div>
+          <h4 style="font-size: 1.1rem; margin-bottom: 1rem; font-weight: 700;">Split-Source Sourcing Optimization</h4>
+          <p style="font-size: 0.85rem; color: var(--text-secondary); line-height: 1.5; margin: 0; margin-bottom: 1rem;">
+            Applies quality gates first, then searches single-source, split, and staged options across available suppliers.
+          </p>
+          <div style="font-size: 0.75rem; font-style: italic; color: #ef4444; font-family: var(--font-mono);">
+            Without it: Quotes sorted by unit price overlook certification.
+          </div>
+        </div>
+
+        <!-- Module 6 -->
+        <div style="padding: 2rem; border-radius: 16px; border: 1px solid var(--border-color); background: var(--bg-primary); box-shadow: var(--shadow-sm);">
+          <div style="font-family: var(--font-mono); font-size: 0.7rem; color: var(--accent); font-weight: 700; margin-bottom: 0.5rem; text-transform: uppercase;">06 · Cost of Delay</div>
+          <h4 style="font-size: 1.1rem; margin-bottom: 1rem; font-weight: 700;">Freight Cost vs Line-Down Penalties</h4>
+          <p style="font-size: 0.85rem; color: var(--text-secondary); line-height: 1.5; margin: 0; margin-bottom: 1rem;">
+            Prices expedite rates directly against the cost of delay, including moving low-priority runs for zero cost.
+          </p>
+          <div style="font-size: 0.75rem; font-style: italic; color: #ef4444; font-family: var(--font-mono);">
+            Without it: Expediting becomes an expensive reflex.
+          </div>
+        </div>
+
+        <!-- Module 7 -->
+        <div style="padding: 2rem; border-radius: 16px; border: 1px solid var(--border-color); background: var(--bg-primary); box-shadow: var(--shadow-sm);">
+          <div style="font-family: var(--font-mono); font-size: 0.7rem; color: var(--accent); font-weight: 700; margin-bottom: 0.5rem; text-transform: uppercase;">07 · Escalation Brief</div>
+          <h4 style="font-size: 1.1rem; margin-bottom: 1rem; font-weight: 700;">Human Handover Format</h4>
+          <p style="font-size: 0.85rem; color: var(--text-secondary); line-height: 1.5; margin: 0; margin-bottom: 1rem;">
+            Compiles cost, overages, impact if approved/rejected, alternative list with reasons, and a decide-by time.
+          </p>
+          <div style="font-size: 0.75rem; font-style: italic; color: #ef4444; font-family: var(--font-mono);">
+            Without it: Vague approval requests stall for days.
+          </div>
+        </div>
+
+        <!-- Module 8 -->
+        <div style="padding: 2rem; border-radius: 16px; border: 1px solid var(--border-color); background: var(--bg-primary); box-shadow: var(--shadow-sm);">
+          <div style="font-family: var(--font-mono); font-size: 0.7rem; color: var(--accent); font-weight: 700; margin-bottom: 0.5rem; text-transform: uppercase;">08 · Supplier Memory</div>
+          <h4 style="font-size: 1.1rem; margin-bottom: 1rem; font-weight: 700;">Historical Reliability Index</h4>
+          <p style="font-size: 0.85rem; color: var(--text-secondary); line-height: 1.5; margin: 0; margin-bottom: 1rem;">
+            Attaches historic hedges and contradictions directly to the supplier scorecard, feeding allocation mathematics.
+          </p>
+          <div style="font-size: 0.75rem; font-style: italic; color: #ef4444; font-family: var(--font-mono);">
+            Without it: Deceptive suppliers score same as honest ones.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Storyteller (The Three Acts) -->
+  <section class="storyteller" id="story" aria-label="Visual Narrative">
+    <div class="container">
+      <div class="storyteller-head">
+        <span class="eyebrow">Visual Narrative</span>
+        <h2 id="storyTitleText">Full Circle.</h2>
+        <p>Three acts, one mitigation cycle. Watch how a shipment navigates a global disruption event from warning to landing.</p>
+      </div>
+
+      <div class="theater-tabs">
+        <button class="theater-tab-btn active" id="actBtn1">Phase I · Perceive & Rank</button>
+        <button class="theater-tab-btn" id="actBtn2">Phase II · Decide & Act</button>
+        <button class="theater-tab-btn" id="actBtn3">Phase III · Escalate & Record</button>
+      </div>
+
+      <div class="theater-window">
+        <div class="theater-canvas-container">
+          <!-- High-fidelity Title Overlay -->
+          <div class="ov-title-top" id="storyActTitle">KEEL LOOP · PHASE I · PERCEIVE & RANK</div>
+          
+          <!-- Dotted Vertical Divider (EU Border / Hazard Line) -->
+          <div class="ov-border-line"></div>
+          <div class="ov-border-label">HAZARD VECTOR</div>
+
+          <!-- Top Route Cards (Absolute Overlays) -->
+          <div class="ov-cards-container">
+            <!-- Card A: Stock Reconciliation -->
+            <div class="ov-card" id="ovCardA">
+              <div class="price" id="ovCardAPrice">304 Units</div>
+              <div class="meta" id="ovCardAMeta">Reconciled · Usable stock cover</div>
+              <div class="ov-stamp green" id="ovStampA">ACTIVE</div>
+            </div>
+
+            <!-- Card B: ERP Record -->
+            <div class="ov-card" id="ovCardB">
+              <div class="price" id="ovCardBPrice">800 Units</div>
+              <div class="meta" id="ovCardBMeta">ERP Claim · Overstated stock</div>
+              <div class="ov-stamp red" id="ovStampB">DISCREPANCY</div>
+            </div>
+
+            <!-- Card C: Supplier Email -->
+            <div class="ov-card" id="ovCardC">
+              <div class="price" id="ovCardCPrice">Excluded</div>
+              <div class="meta" id="ovCardCMeta">PO-7712 · Vague supplier reply</div>
+              <div class="ov-stamp red" id="ovStampC">BLOCKED</div>
+            </div>
+          </div>
+
+          <!-- Bottom Left Digital Twin Card (Absolute Overlay) -->
+          <div class="ov-twin" id="ovTwinCard">
+            <div class="ph" id="ovTwinTitle">PERCEPTION JOURNAL · PHASE I</div>
+            <div id="ovTwin1">status · ERP overstatement detected</div>
+            <div id="ovTwin2">usable stock · 304 units</div>
+            <div id="ovTwin3">daily usage · 112 units / day</div>
+            <div id="ovTwin4">time to stockout · 2.7 days (risk)</div>
+          </div>
+
+          <!-- Unified Animated SVG Canvas -->
+          <div class="theater-act active" style="width: 100%; height: 100%;">
+            <svg viewBox="0 0 1000 500" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <style>
+                .lbl-mono { font-family: 'JetBrains Mono', monospace; font-size: 10px; fill: var(--text-secondary); letter-spacing: 1.5px; }
+                .lbl-title { font-family: 'JetBrains Mono', monospace; font-size: 11px; fill: var(--text-primary); font-weight: 600; }
+                .path-a { stroke: #E07A66; stroke-width: 4.5; fill: none; stroke-linecap: round; }
+                .path-b { stroke: #42A77E; stroke-width: 5; fill: none; stroke-linecap: round; }
+                .path-c { stroke: #D69E2E; stroke-width: 3.5; fill: none; stroke-linecap: round; stroke-dasharray: 1 10; }
+                .node-node { fill: var(--bg-primary); stroke: var(--text-primary); stroke-width: 2.5; }
+                .node-node.green-node { fill: #42A77E; stroke: var(--text-primary); }
+                .node-node.red-node { fill: #E07A66; stroke: var(--text-primary); }
+                .node-node.amber-node { fill: #D69E2E; stroke: var(--text-primary); }
+                .node-node.dest { fill: #3b82f6; stroke: var(--text-primary); stroke-width: 3; }
+                .tick-check { stroke: #42A77E; stroke-width: 3.5; stroke-linecap: round; fill: none; }
+                .alert-pulse { fill: #E07A66; animation: pulse-glow 2s infinite alternate; }
+              </style>
+
+              <!-- ACT 1: Blocked indicator/Suez lockout (rendered dynamically) -->
+              <g id="svgBlocker" opacity="1" transform="translate(680, 240)">
+                <circle cx="0" cy="0" r="14" fill="#E07A66" fill-opacity="0.1" stroke="#E07A66" stroke-width="2" class="alert-pulse" />
+                <path d="M-6,-6 L6,6 M6,-6 L-6,6" stroke="#E07A66" stroke-width="2.5" />
+              </g>
+
+              <!-- Route A: Top curve (Air/DHL option) -->
+              <path id="svgPathA" d="M 300 150 C 500 130, 680 180, 820 240" class="path-a" opacity="0.4" />
+              <circle id="svgNodeA" cx="300" cy="150" r="11" class="node-node red-node" />
+              <text x="300" y="125" text-anchor="middle" class="lbl-mono">EXPEDITED AIR</text>
+
+              <!-- Route B: Straight line (SG Buffer option) -->
+              <!-- data feedback path underneath -->
+              <path id="svgDataLine" d="M 100 255 L 820 255" stroke="#42A77E" stroke-width="3" stroke-dasharray="6 6" opacity="0.8" />
+              <path id="svgPathB" d="M 100 240 L 820 240" class="path-b" />
+              
+              <!-- Factory Box node -->
+              <rect id="svgNodeFactory" x="82" y="222" width="36" height="36" fill="var(--bg-primary)" stroke="#42A77E" stroke-width="3.5" />
+              <text x="100" y="278" text-anchor="middle" class="lbl-mono">PHILIPS FAB</text>
+              
+              <!-- Agent node -->
+              <circle id="svgNodeAgent" cx="200" cy="240" r="11" class="node-node green-node" />
+              <text x="200" y="278" text-anchor="middle" class="lbl-mono">KEEL AGENT</text>
+              
+              <!-- Warehouse node -->
+              <circle id="svgNodeWH" cx="300" cy="240" r="12" class="node-node green-node" />
+              <text x="300" y="278" text-anchor="middle" class="lbl-mono">ALTERNATE FAB</text>
+              
+              <!-- Checkmark ticks on top of middle nodes (toggled active) -->
+              <g id="svgChecks" opacity="1">
+                <path d="M 94 196 l 5 6 l 9 -11" class="tick-check" />
+                <path d="M 194 196 l 5 6 l 9 -11" class="tick-check" />
+                <path d="M 294 196 l 5 6 l 9 -11" class="tick-check" />
+              </g>
+
+              <!-- Route C: Bottom curve (Standard Ocean option) -->
+              <path id="svgPathC" d="M 300 330 C 500 360, 680 320, 820 240" class="path-c" />
+              <circle id="svgNodeC" cx="300" cy="330" r="11" class="node-node amber-node" />
+              <text x="300" y="365" text-anchor="middle" class="lbl-mono">INCUMBENT TRANSIT</text>
+
+              <!-- Destination Hub node on right -->
+              <circle cx="820" cy="240" r="13" class="node-node dest" />
+              <text x="820" y="278" text-anchor="middle" class="lbl-title">ASSEMBLY LINES</text>
+            </svg>
+          </div>
+
+        </div>
+
+        <!-- Theater Caption Text -->
+        <div class="theater-caption" id="theaterCaptionText">
+          "Keel re-reads inventory sheets and identifies components threatening line stoppage by severity."
+        </div>
+
+        <!-- Theater Controls -->
+        <div class="theater-controls">
+          <button class="theater-control-btn" id="playPauseBtn">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" id="playIcon" style="display:none;">
+              <polygon points="5 3 19 12 5 21 5 3"/>
+            </svg>
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" id="pauseIcon">
+              <rect x="6" y="4" width="4" height="16"/>
+              <rect x="14" y="4" width="4" height="16"/>
+            </svg>
+            <span id="playPauseText">PAUSE</span>
+          </button>
+          
+          <div class="theater-progress">
+            <div class="theater-progress-fill" id="progressBarFill"></div>
+          </div>
+          
+          <div style="font-family: var(--font-mono); font-size: 0.8rem; color: var(--text-secondary);" id="theaterTimer">
+            01 / 03
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Disruption Playbook Flow Section -->
+  <section class="disruption-flow-sec" id="disruption-flow" aria-label="Interactive Playbook Simulation" style="padding: 6rem 0; border-top: 1px solid var(--border-color); background: var(--bg-primary); overflow: hidden;">
+    <div class="container">
+      <div class="storyteller-head" style="margin-bottom: 2.5rem; text-align: center;">
+        <span class="eyebrow">Playbook Explorer</span>
+        <h2 id="flowTitle">Disruption Resolver Flow</h2>
+        <p style="max-width: 600px; margin: 0.5rem auto 0 auto;">Select a supply chain hazard to walk through the autonomous agent mitigation cycle step-by-step.</p>
+      </div>
+
+      <!-- Playbook tabs at the top -->
+      <div class="flow-tabs" style="display: flex; gap: 1rem; margin-bottom: 3.5rem; flex-wrap: wrap; justify-content: center;">
+        <button class="flow-tab-btn active" onclick="switchFlowScenario('baseline')" id="flowTabBaseline">
+          ⏳ S1 · BASELINE DELAY
+        </button>
+        <button class="flow-tab-btn" onclick="switchFlowScenario('phantom')" id="flowTabPhantom">
+          📦 S2 · PHANTOM INVENTORY
+        </button>
+        <button class="flow-tab-btn" onclick="switchFlowScenario('adversarial')" id="flowTabAdversarial">
+          🕵️ S3 · ADVERSARIAL CLAIM
+        </button>
+        <button class="flow-tab-btn" onclick="switchFlowScenario('quality')" id="flowTabQuality">
+          🛡️ S4 · QUALITY TRAP
+        </button>
+      </div>
+
+      <!-- Main Canvas Panel -->
+      <div class="flow-canvas" style="border-radius: 20px; height: 380px; position: relative; overflow: hidden; display: flex; align-items: center; justify-content: space-between; padding: 0 4rem; margin-bottom: 2.5rem;">
+        
+        <!-- SVG lines behind for connections -->
+        <svg class="flow-svg-lines" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1;">
+          <path id="lineConsoleToSupplier" d="M 160,190 C 260,130 360,120 460,110" stroke="var(--border-color)" stroke-width="2" stroke-dasharray="6 6" fill="none" style="transition: stroke 0.3s, stroke-width 0.3s, filter 0.3s;" />
+          <path id="lineSupplierToPort" d="M 525,130 L 525,190" stroke="var(--border-color)" stroke-width="2" stroke-dasharray="6 6" fill="none" style="transition: stroke 0.3s, stroke-width 0.3s, filter 0.3s;" />
+          <path id="linePortToCarrier" d="M 525,240 L 525,300" stroke="var(--border-color)" stroke-width="2" stroke-dasharray="6 6" fill="none" style="transition: stroke 0.3s, stroke-width 0.3s, filter 0.3s;" />
+          <path id="lineCarrierToConsole" d="M 460,320 C 360,310 260,260 160,190" stroke="var(--border-color)" stroke-width="2" stroke-dasharray="6 6" fill="none" style="transition: stroke 0.3s, stroke-width 0.3s, filter 0.3s;" />
+        </svg>
+
+        <!-- Left Node: You -->
+        <div class="flow-node node-left" style="display: flex; flex-direction: column; align-items: center; position: relative; z-index: 5; margin-left: 2rem;">
+          <!-- Floating speech bubble above You -->
+          <div class="flow-speech-bubble" id="flowSpeechBubble" style="position: absolute; bottom: 85px; width: 280px; background: var(--bg-secondary); border: 2px solid var(--text-primary); border-radius: 16px; padding: 0.8rem 1.2rem; font-size: 0.8rem; font-weight: 500; text-align: left; line-height: 1.45; box-shadow: var(--shadow-md);">
+            "Querying cargo line routes..."
+          </div>
+          
+          <!-- Yellow Isometric Cube for You -->
+          <svg class="iso-cube yellow-cube" width="64" height="64" viewBox="0 0 60 60" style="display: block;">
+            <polygon points="5,25 30,38 30,58 5,45" fill="#d9a406" stroke="#1e293b" stroke-width="2.5" stroke-linejoin="round" />
+            <polygon points="30,38 55,25 55,45 30,58" fill="#ca8a04" stroke="#1e293b" stroke-width="2.5" stroke-linejoin="round" />
+            <polygon points="30,18 55,25 30,38 5,25" fill="#facc15" stroke="#1e293b" stroke-width="2.5" stroke-linejoin="round" />
+          </svg>
+          <span style="font-family: var(--font-mono); font-size: 0.75rem; font-weight: 700; color: var(--text-primary); margin-top: 0.5rem; text-transform: uppercase;">You</span>
+          <span style="font-family: var(--font-mono); font-size: 0.65rem; color: var(--text-secondary);">operator node</span>
+        </div>
+
+        <!-- Right Nodes Stack -->
+        <div class="flow-nodes-right" style="display: flex; flex-direction: column; justify-content: space-between; height: 100%; padding: 2rem 0; position: relative; z-index: 5; gap: 1.2rem; margin-right: 4rem;">
+          
+          <!-- Right Node 1: Supplier -->
+          <div class="flow-node node-supplier" style="display: flex; align-items: center; gap: 1rem;">
+            <div style="text-align: right; width: 140px;">
+              <div style="font-family: var(--font-mono); font-size: 0.75rem; font-weight: 700; color: var(--text-primary); text-transform: uppercase;" id="nodeRight1Title">supplier</div>
+              <div style="font-family: var(--font-mono); font-size: 0.65rem; color: var(--text-secondary);">supplier node</div>
+            </div>
+            <svg class="iso-cube right-cube-1" width="56" height="56" viewBox="0 0 60 60" style="display: block;">
+              <polygon points="5,25 30,38 30,58 5,45" fill="#e2e8f0" stroke="#1e293b" stroke-width="2" stroke-linejoin="round" />
+              <polygon points="30,38 55,25 55,45 30,58" fill="#cbd5e1" stroke="#1e293b" stroke-width="2" stroke-linejoin="round" />
+              <polygon points="30,18 55,25 30,38 5,25" fill="#f1f5f9" stroke="#1e293b" stroke-width="2" stroke-linejoin="round" />
+              <polygon points="30,22 40,25 30,28 20,25" fill="#a7f3d0" stroke="#1e293b" stroke-width="1.2" id="cube1CoreTop" style="transition: fill 0.3s;" />
+              <polygon points="20,25 30,28 30,34 20,31" fill="#34d399" stroke="#1e293b" stroke-width="1.2" id="cube1CoreLeft" style="transition: fill 0.3s;" />
+              <polygon points="30,28 40,25 40,31 30,34" fill="#059669" stroke="#1e293b" stroke-width="1.2" id="cube1CoreRight" style="transition: fill 0.3s;" />
+            </svg>
+          </div>
+
+          <!-- Right Node 2: Carrier -->
+          <div class="flow-node node-port" style="display: flex; align-items: center; gap: 1rem;">
+            <div style="text-align: right; width: 140px;">
+              <div style="font-family: var(--font-mono); font-size: 0.75rem; font-weight: 700; color: var(--text-primary); text-transform: uppercase;" id="nodeRight2Title">carrier record</div>
+              <div style="font-family: var(--font-mono); font-size: 0.65rem; color: var(--text-secondary);">tracking info</div>
+            </div>
+            <svg class="iso-cube right-cube-2" width="56" height="56" viewBox="0 0 60 60" style="display: block;">
+              <polygon points="5,25 30,38 30,58 5,45" fill="#e2e8f0" stroke="#1e293b" stroke-width="2" stroke-linejoin="round" />
+              <polygon points="30,38 55,25 55,45 30,58" fill="#cbd5e1" stroke="#1e293b" stroke-width="2" stroke-linejoin="round" />
+              <polygon points="30,18 55,25 30,38 5,25" fill="#f1f5f9" stroke="#1e293b" stroke-width="2" stroke-linejoin="round" />
+              <polygon points="30,22 40,25 30,28 20,25" fill="#a7f3d0" stroke="#1e293b" stroke-width="1.2" id="cube2CoreTop" style="transition: fill 0.3s;" />
+              <polygon points="20,25 30,28 30,34 20,31" fill="#34d399" stroke="#1e293b" stroke-width="1.2" id="cube2CoreLeft" style="transition: fill 0.3s;" />
+              <polygon points="30,28 40,25 40,31 30,34" fill="#059669" stroke="#1e293b" stroke-width="1.2" id="cube2CoreRight" style="transition: fill 0.3s;" />
+            </svg>
+          </div>
+
+          <!-- Right Node 3: Mitigation -->
+          <div class="flow-node node-carrier" style="display: flex; align-items: center; gap: 1rem;">
+            <div style="text-align: right; width: 140px;">
+              <div style="font-family: var(--font-mono); font-size: 0.75rem; font-weight: 700; color: var(--text-primary); text-transform: uppercase;" id="nodeRight3Title">mitigation plan</div>
+              <div style="font-family: var(--font-mono); font-size: 0.65rem; color: var(--text-secondary);">recovery options</div>
+            </div>
+            <svg class="iso-cube right-cube-3" width="56" height="56" viewBox="0 0 60 60" style="display: block;">
+              <polygon points="5,25 30,38 30,58 5,45" fill="#e2e8f0" stroke="#1e293b" stroke-width="2" stroke-linejoin="round" />
+              <polygon points="30,38 55,25 55,45 30,58" fill="#cbd5e1" stroke="#1e293b" stroke-width="2" stroke-linejoin="round" />
+              <polygon points="30,18 55,25 30,38 5,25" fill="#f1f5f9" stroke="#1e293b" stroke-width="2" stroke-linejoin="round" />
+              <polygon points="30,22 40,25 30,28 20,25" fill="#a7f3d0" stroke="#1e293b" stroke-width="1.2" id="cube3CoreTop" style="transition: fill 0.3s;" />
+              <polygon points="20,25 30,28 30,34 20,31" fill="#34d399" stroke="#1e293b" stroke-width="1.2" id="cube3CoreLeft" style="transition: fill 0.3s;" />
+              <polygon points="30,28 40,25 40,31 30,34" fill="#059669" stroke="#1e293b" stroke-width="1.2" id="cube3CoreRight" style="transition: fill 0.3s;" />
+            </svg>
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- Bottom Paginator controls -->
+      <div class="flow-footer" style="display: flex; align-items: center; justify-content: space-between; padding: 0 1.5rem; position: relative; z-index: 5;">
+        <!-- Pagination dots -->
+        <div style="display: flex; align-items: center; gap: 0.75rem;">
+          <div class="flow-dots" style="display: flex; gap: 0.5rem;">
+            <span class="flow-dot active" onclick="setFlowStep(0)"></span>
+            <span class="flow-dot" onclick="setFlowStep(1)"></span>
+            <span class="flow-dot" onclick="setFlowStep(2)"></span>
+            <span class="flow-dot" onclick="setFlowStep(3)"></span>
+          </div>
+          <span id="flowStepLabel" style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--text-secondary);">You ask.</span>
+        </div>
+
+        <!-- Next / Back buttons -->
+        <div style="display: flex; gap: 0.5rem;">
+          <button class="btn btn-secondary" onclick="prevFlowStep()" style="padding: 0.4rem 1rem; font-size: 0.75rem;">Back</button>
+          <button class="btn btn-primary" onclick="nextFlowStep()" style="padding: 0.4rem 1.2rem; font-size: 0.75rem;">Next</button>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- The Resilience Layer (Network Grid) -->
+  <section class="resilience-sec" id="network" aria-label="Network Layer Info">
+    <div class="container">
+      <div style="max-width: 800px; margin-bottom: 4rem;">
+        <span class="eyebrow">The Layer Underneath</span>
+        <h2 id="resilienceTitle">How the commands will move between carriers.</h2>
+        <p>The agents that dispatch the commands are freight forwarders, carriers, port controls, and buffer hubs, each operating inside their own systems. Keel builds the secure protocol layer that lets them hand routing amendments over without exposing their internal data. The ingestion pipeline runs today. The autonomous execution is next.</p>
+      </div>
+    </div>
+    
+    <!-- Full-width Ocean Grid Container -->
+    <!-- Full-width Arabian Sea Trade Container -->
+    <!-- Full-width 3D Interactive Shipping Globe Container -->
+    <div style="width: 100%; max-width: 1400px; margin: 0 auto; padding: 0 2rem;">
+      <div id="globeContainer" class="protocol-ocean" style="border-radius: 16px; height: 500px; position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center;">
+        <!-- Loading Indicator -->
+        <div id="globeLoader" style="font-family: var(--font-mono); font-size: 0.85rem; color: var(--text-secondary); display: flex; align-items: center; gap: 0.75rem; z-index: 10;">
+          <span class="status-spinner" style="border-top-color: var(--accent);"></span>
+          <span>BOOTING 3D AIS GLOBAL TELEMETRY ENGINE...</span>
+        </div>
+      </div>
+      
+      <!-- Interactive Threat Simulation Deck -->
+      <div class="threat-deck" style="margin-top: 1.5rem; display: flex; flex-direction: column; align-items: center; gap: 1rem; position: relative; z-index: 10;">
+        <span style="font-family: var(--font-mono); font-size: 0.75rem; font-weight: 600; color: var(--text-secondary); letter-spacing: 0.05em;">SIMULATE LIVE NETWORK HAZARDS (AGENT TRIGGER)</span>
+        <div style="display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center;">
+          <button id="threatSuez" class="btn btn-secondary threat-btn" style="padding: 0.6rem 1.2rem; font-size: 0.8rem; display: flex; align-items: center; gap: 0.5rem; border-color: rgba(220, 38, 38, 0.3); transition: var(--transition-fast);">
+            <span style="color: #ef4444;">🌋</span> Suez Canal Blockage
+          </button>
+          <button id="threatWeather" class="btn btn-secondary threat-btn" style="padding: 0.6rem 1.2rem; font-size: 0.8rem; display: flex; align-items: center; gap: 0.5rem; border-color: rgba(245, 158, 11, 0.3); transition: var(--transition-fast);">
+            <span style="color: #f59e0b;">⛈️</span> Severe Weather (East China Sea)
+          </button>
+          <button id="threatShanghai" class="btn btn-secondary threat-btn" style="padding: 0.6rem 1.2rem; font-size: 0.8rem; display: flex; align-items: center; gap: 0.5rem; border-color: rgba(220, 38, 38, 0.3); transition: var(--transition-fast);">
+            <span style="color: #ef4444;">⛔</span> Shanghai Port Congestion
+          </button>
+          <button id="threatReset" class="btn btn-secondary threat-btn" style="padding: 0.6rem 1.2rem; font-size: 0.8rem; display: flex; align-items: center; gap: 0.5rem; background: var(--bg-secondary); border-color: var(--border-color); transition: var(--transition-fast);">
+            <span style="color: #10b981;">🔄</span> Reset Network
+          </button>
+        </div>
+        <!-- Status console under controls -->
+        <div id="threatStatus" style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--text-secondary); height: 18px; transition: color 0.2s; text-align: center;">
+          System status: Telemetry operational. Active agent routing normal.
+        </div>
+      </div>
+    </div>
+    </div>
+  </section>
+
+  <!-- FAQ & Accordions Section -->
+  <section class="faq-sec" id="faq" aria-label="Frequently Asked Questions">
+    <div class="container faq-container">
+      <div class="faq-head">
+        <span class="eyebrow">Clarifications</span>
+        <h2 id="faqTitle">Integrations, Operations & Trust</h2>
+        <p>Frequently asked questions about Keel integrations, rules, and deployment policies.</p>
+      </div>
+
+      <div class="faq-accordion">
+        
+        <div class="faq-item" id="faq1">
+          <button class="faq-trigger" aria-expanded="false" aria-controls="faqPanel1">
+            <span>How does Keel connect to our existing ERP systems?</span>
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5">
+              <path d="M12 5v14M5 12h14"/>
+            </svg>
+          </button>
+          <div class="faq-panel" id="faqPanel1">
+            <div class="faq-content">
+              Keel offers direct API connectors for SAP and Oracle, but is also uniquely designed to treat spreadsheets (.xlsx) as a first-class data source. For mid-market plants running without a planning suite, Keel reads, writes, and syncs directly with workbooks, automatically replanning the moment any cell changes.
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item" id="faq2">
+          <button class="faq-trigger" aria-expanded="false" aria-controls="faqPanel2">
+            <span>Is human approval required before changes are executed?</span>
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5">
+              <path d="M12 5v14M5 12h14"/>
+            </svg>
+          </button>
+          <div class="faq-panel" id="faqPanel2">
+            <div class="faq-content">
+              Yes, Keel enforces a hard, code-level Authority Threshold from the very first commit. Below your specified dollar limit, the agent executes and commits options automatically. Above the limit, execution is locked in code until a manager reviews and signs off on the generated Decision Brief.
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item" id="faq3">
+          <button class="faq-trigger" aria-expanded="false" aria-controls="faqPanel3">
+            <span>How does the system ensure data privacy?</span>
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5">
+              <path d="M12 5v14M5 12h14"/>
+            </svg>
+          </button>
+          <div class="faq-panel" id="faqPanel3">
+            <div class="faq-content">
+              Keel uses a provider-agnostic model adapter. If your data cannot leave the building, Keel can connect directly to OpenAI, Azure AI, or a locally self-hosted model running on your own network, ensuring absolute data security and governance compliance.
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item" id="faq4">
+          <button class="faq-trigger" aria-expanded="false" aria-controls="faqPanel4">
+            <span>What is the pricing model?</span>
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5">
+              <path d="M12 5v14M5 12h14"/>
+            </svg>
+          </button>
+          <div class="faq-panel" id="faqPanel4">
+            <div class="faq-content">
+              Keel is priced per site against the avoided loss it prevents, not per seat. We offer structured pilot packages for a single plant to prove the coverage arithmetic, followed by tier-based site subscriptions scaled by part count numbers and supplier volume.
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer" style="position: relative; overflow: hidden; padding: 6rem 0 3rem 0;">
+    <!-- Animated Footer Waves and Ship Background -->
+    <div class="footer-waves-bg" style="position: absolute; bottom: 0; left: 0; width: 100%; height: 260px; overflow: hidden; pointer-events: none; z-index: 1; opacity: 0.85;">
+      <svg viewBox="0 0 1400 200" width="100%" height="100%" preserveAspectRatio="none" style="display: block;">
+        <path d="M 0,100 C 350,150 700,50 1050,150 C 1225,200 1300,100 1400,120" stroke="rgba(109, 40, 217, 0.12)" stroke-width="1.5" fill="none" />
+        <path id="footerShipPath" d="M -80,120 C 250,70 600,170 950,90 C 1150,50 1300,130 1480,110" stroke="rgba(109, 40, 217, 0.18)" stroke-width="1.8" fill="none" />
+        <path d="M 0,140 C 350,90 700,190 1050,110 C 1225,70 1300,160 1400,130" stroke="rgba(109, 40, 217, 0.08)" stroke-width="1.2" fill="none" />
+        
+        <!-- Moving Ship Image along the path (pointing horizontally correct) -->
+        <g>
+          <!-- Using the cargo-ship image, flipped horizontally (scale(-1, 1)) to sail nose-forward, plus tilt correction -->
+          <g transform="scale(-1, 1) rotate(18)">
+            <image href="cargo-ship.png" width="72" height="54" x="-36" y="-27" />
+          </g>
+          <animateMotion dur="28s" repeatCount="indefinite" rotate="auto" path="M -80,120 C 250,70 600,170 950,90 C 1150,50 1300,130 1480,110" />
+        </g>
+      </svg>
+    </div>
+
+    <div class="container" style="position: relative; z-index: 2;">
+      <!-- Footer Call to Action Block matching reference exactly -->
+      <div class="footer-cta-block" style="text-align: center; max-width: 650px; margin: 0 auto 4rem auto; position: relative; z-index: 10;">
+        <p class="footer-cta-text" style="font-size: 1.15rem; color: var(--text-secondary); line-height: 1.6; font-weight: 500; margin-bottom: 1.5rem;">
+          Set it up once and every shipment leaves with its threat mitigation done. The first active scenario is live in your first session.
+        </p>
+        <a href="#" class="btn-yellow">Book a 30-minute demo</a>
+      </div>
+
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#" class="nav-brand" style="margin-bottom: 0.5rem;" id="footerBrand">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+            </svg>
+            <span>Keel</span>
+          </a>
+          <p>Autonomous operations controller that keeps a production line running when suppliers fail.</p>
+        </div>
+        
+        <div class="footer-col">
+          <h5>Core Modules</h5>
+          <ul>
+            <li><a href="#simulator" id="fLinkSim">Transit Simulator</a></li>
+            <li><a href="#story" id="fLinkStory">The Thesis</a></li>
+            <li><a href="#network" id="fLinkNet">Network Graph</a></li>
+            <li><a href="#faq" id="fLinkFaq">FAQ Index</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h5>Resources</h5>
+          <ul>
+            <li><a href="https://github.com/keel-agent/agent" target="_blank" rel="noopener noreferrer" id="fLinkGit">GitHub Repository</a></li>
+            <li><a href="#" id="fLinkDocs">Developer API Docs</a></li>
+            <li><a href="#" id="fLinkPress">Logistics Whitepapers</a></li>
+            <li><a href="#" id="fLinkPress2">Press Kit</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h5>Contact & Advisory</h5>
+          <ul>
+            <li><a href="mailto:ops@keelagent.com" id="fLinkEmail">ops@keelagent.com</a></li>
+            <li><a href="#" id="fLinkDemo">Schedule a Live Demo</a></li>
+            <li><a href="#" id="fLinkHelp">Operational Support</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom" style="margin-top: 5rem; border-top: 1px solid var(--border-color); padding-top: 2rem;">
+        <span>© 2026 Keel. All rights reserved. Made in EU & US.</span>
+        <span>Securely Hash-Chained & Distributed.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Keyframe CSS Animations inside SVG -->
+  <style>
+    @keyframes drawCheck {
+      to {
+        stroke-dashoffset: 0;
+      }
+    }
+  </style>
+
+  <!-- Three.js and OrbitControls for 3D Globe -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+  
+  <script src="app.js"></script>
+</body>
+</html>
